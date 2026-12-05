@@ -3,6 +3,5 @@ bin/*
 !bin/mac-cleanup
 !bin/mac-upgrade
 
-# Claude Code managed skills (synced from claude.ai account)
-claude/skills/synced/
-claude/skills/.trash/
+# Skills installed by tools (claude.ai sync, rex, …)
+claude/skills/*
