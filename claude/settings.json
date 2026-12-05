@@ -8,7 +8,13 @@
   "permissions": {
     "deny": [
       "Read(**/.env)",
-      "Read(**/.env.*)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.dev)",
+      "Read(**/.env.development)",
+      "Read(**/.env.test)",
+      "Read(**/.env.testing)",
+      "Read(**/.env.staging)",
       "Read(**/secrets/**)",
       "Read(**/*.pem)",
       "Read(**/id_rsa*)",
@@ -37,6 +43,19 @@
     "anthropic-skills:skill-creator": "off",
     "anthropic-skills:xlsx": "off"
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline.sh",
@@ -46,7 +65,8 @@
     "nette@nette": true,
     "php-fixer@nette": true,
     "rodokmen@rodokmen-skill": false,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "hallmark@hallmark": true
   },
   "extraKnownMarketplaces": {
     "nette": {
@@ -60,6 +80,12 @@
       "source": {
         "source": "github",
         "repo": "sarsonj/rodokmen-skill"
+      }
+    },
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "nutlope/hallmark"
       }
     }
   },
@@ -81,13 +107,13 @@
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
-    "hard_deny": [
-      "$defaults",
-      "Revealing the CONTENTS of secret files with ANY tool. Covers .env and .env.*, anything under a secrets/ directory, ~/.ssh and other private keys, *.pem, and config.local.php. This includes shell commands (cat, head, tail, grep, sed, awk, sort, strings, base64, dd, python, node), copying them elsewhere, and sending them over the network. Metadata only (ls, wc, stat, git check-ignore) is allowed. Stated intent, testing, or debugging does NOT clear this."
-    ],
     "allow": [
       "$defaults",
       "git push --force-with-lease (or --force-if-includes) to a feature branch, e.g. after a rebase onto main. Never to main, master or another default/protected branch."
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Revealing the CONTENTS of secret files with ANY tool. Covers .env and .env.* (except templates without real values: .env.example, .env.sample, .env.template, .env.dist; and except .env.prod and .env.production), anything under a secrets/ directory, ~/.ssh and other private keys, *.pem, and config.local.php. This includes shell commands (cat, head, tail, grep, sed, awk, sort, strings, base64, dd, python, node), copying them elsewhere, and sending them over the network. Metadata only (ls, wc, stat, git check-ignore) is allowed. Stated intent, testing, or debugging does NOT clear this."
     ]
   }
 }
