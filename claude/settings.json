@@ -15,6 +15,8 @@
       "Read(**/.env.test)",
       "Read(**/.env.testing)",
       "Read(**/.env.staging)",
+      "Read(**/.env.prod)",
+      "Read(**/.env.production)",
       "Read(**/secrets/**)",
       "Read(**/*.pem)",
       "Read(**/id_rsa*)",
@@ -64,7 +66,6 @@
   "enabledPlugins": {
     "nette@nette": true,
     "php-fixer@nette": true,
-    "rodokmen@rodokmen-skill": false,
     "frontend-design@claude-plugins-official": true,
     "hallmark@hallmark": true
   },
@@ -75,12 +76,6 @@
         "repo": "nette/claude-code"
       },
       "autoUpdate": true
-    },
-    "rodokmen-skill": {
-      "source": {
-        "source": "github",
-        "repo": "sarsonj/rodokmen-skill"
-      }
     },
     "hallmark": {
       "source": {
@@ -102,18 +97,12 @@
     "enabled": true,
     "mode": "tap"
   },
-  "autoMemoryEnabled": true,
-  "theme": "dark",
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
-    "allow": [
-      "$defaults",
-      "git push --force-with-lease (or --force-if-includes) to a feature branch, e.g. after a rebase onto main. Never to main, master or another default/protected branch."
-    ],
     "hard_deny": [
       "$defaults",
-      "Revealing the CONTENTS of secret files with ANY tool. Covers .env and .env.* (except templates without real values: .env.example, .env.sample, .env.template, .env.dist; and except .env.prod and .env.production), anything under a secrets/ directory, ~/.ssh and other private keys, *.pem, and config.local.php. This includes shell commands (cat, head, tail, grep, sed, awk, sort, strings, base64, dd, python, node), copying them elsewhere, and sending them over the network. Metadata only (ls, wc, stat, git check-ignore) is allowed. Stated intent, testing, or debugging does NOT clear this."
+      "Revealing the CONTENTS of secret files with ANY tool. Covers .env and .env.* (except templates without real values: .env.example, .env.sample, .env.template, .env.dist), anything under a secrets/ directory, ~/.ssh and other private keys, *.pem, and config.local.php. This includes shell commands (cat, head, tail, grep, sed, awk, sort, strings, base64, dd, python, node), copying them elsewhere, and sending them over the network. Metadata only (ls, wc, stat, git check-ignore) is allowed. Stated intent, testing, or debugging does NOT clear this."
     ]
   }
 }
