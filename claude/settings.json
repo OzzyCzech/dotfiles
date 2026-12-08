@@ -64,8 +64,6 @@
     "refreshInterval": 30
   },
   "enabledPlugins": {
-    "nette@nette": true,
-    "php-fixer@nette": true,
     "frontend-design@claude-plugins-official": true,
     "hallmark@hallmark": true
   },
